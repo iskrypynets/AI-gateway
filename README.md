@@ -72,7 +72,7 @@ The service provides a single endpoint to interact with the configured LLM clien
 
 *   **`200 OK`**: On success, the body contains the model's response (the exact structure may vary by client).
     ```json
-    { "response": "Generated text from the model..." }
+    { "result": { "response": "Generated text from the model..." } }
     ```
 *   **`404 Not Found`**: Returned if the requested `client_name` does not exist.
 *   **`503 Service Unavailable`**: Returned if the external LLM API fails.
@@ -140,8 +140,8 @@ For development and running tests, install the project in editable mode with ext
 3.  Register your client using the `@client_manager.register_client("my_new_name")` decorator.
 4.  Add the filename (`my_new_client`) and, if necessary, API keys to your `.env` file.
     ```diff
-    - ENABLED_CLIENTS=["mock_client"]
-    + ENABLED_CLIENTS=["mock_client", "my_new_client"]
+    - ENABLED_CLIENTS=["mock_client", "failing_client"]
+    + ENABLED_CLIENTS=["mock_client", "failing_client", "my_new_client"]
     + MY_NEW_API_KEY="secret-key"
     ```
 5.  Restart the service. The new client will be available for use.
