@@ -17,7 +17,7 @@ This is a FastAPI service that implements a flexible gateway for interacting wit
 1.  **Clone the repository:**
     ```bash
     git clone <repository_url>
-    cd ai_gateway
+    cd AI-gateway
     ```
 
 2.  **Create and activate a virtual environment:**
@@ -50,6 +50,32 @@ This is a FastAPI service that implements a flexible gateway for interacting wit
     uvicorn app.main:app --host 0.0.0.0 --port 8000
     ```
     The service will be available at `http://localhost:8000`. API documentation is at `http://localhost:8000/docs`.
+
+## API Usage
+
+The service provides a single endpoint to interact with the configured LLM clients.
+
+### Request
+
+*   **Endpoint**: `POST /generate`
+*   **Body**:
+    ```json
+    {
+      "client_name": "string",
+      "prompt": "string"
+    }
+    ```
+    *   `client_name` (required): The name of the registered client (e.g., `"mock_client"`).
+    *   `prompt` (required): The input prompt for the model.
+
+### Responses
+
+*   **`200 OK`**: On success, the body contains the model's response (the exact structure may vary by client).
+    ```json
+    { "response": "Generated text from the model..." }
+    ```
+*   **`404 Not Found`**: Returned if the requested `client_name` does not exist.
+*   **`503 Service Unavailable`**: Returned if the external LLM API fails.
 
 ## Running with Docker
 
@@ -114,8 +140,8 @@ For development and running tests, install the project in editable mode with ext
 3.  Register your client using the `@client_manager.register_client("my_new_name")` decorator.
 4.  Add the filename (`my_new_client`) and, if necessary, API keys to your `.env` file.
     ```diff
-    - ENABLED_CLIENTS='["mock_client"]'
-    + ENABLED_CLIENTS=["mock_client", "my_new_client"]
+    - ENABLED_CLIENTS=["mock_client", "failing_client"]
+    + ENABLED_CLIENTS=["mock_client", "failing_client", "my_new_client"]
     + MY_NEW_API_KEY="secret-key"
     ```
 5.  Restart the service. The new client will be available for use.
