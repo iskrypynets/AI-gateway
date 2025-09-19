@@ -72,6 +72,20 @@ This is a FastAPI service that implements a flexible gateway for interacting wit
     ```
     Then, run the `docker run` command again.
 
+3.  **Test the service with a sample request:**
+    You can send a request to the `mock_client` using `curl`:
+    ```bash
+    curl -X 'POST' \
+      'http://localhost:8000/generate' \
+      -H 'accept: application/json' \
+      -H 'Content-Type: application/json' \
+      -d '{
+      "client_name": "mock_client",
+      "prompt": "Hello from Docker!"
+    }'
+    ```
+    You should receive a mock response from the service.
+
 
 ## Development and Testing
 

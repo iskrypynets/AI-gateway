@@ -1,22 +1,21 @@
-# /home/gf/Projects/Python/AI-gateway/app/schemas.py
 from pydantic import BaseModel, Field
 
 class GenerateRequest(BaseModel):
-    """Модель запиту до ендпоінту /generate."""
+    """Request model for the /generate endpoint."""
     client_name: str = Field(
         ...,
-        description="Назва клієнта для обробки запиту. "
-                    "Доступні клієнти визначаються в конфігурації сервісу."
+        description="The name of the client to process the request. "
+                    "Available clients are defined in the service configuration."
     )
     prompt: str = Field(
         ...,
-        description="Текстовий промпт для LLM.",
+        description="The text prompt for the LLM.",
         min_length=1
     )
 
 class GenerateResponse(BaseModel):
-    """Модель відповіді від ендпоінту /generate."""
+    """Response model for the /generate endpoint."""
     result: dict = Field(
         ...,
-        description="JSON-об'єкт з відповіддю від LLM."
+        description="A JSON object with the response from the LLM."
     )

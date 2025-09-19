@@ -1,20 +1,20 @@
 from abc import ABC, abstractmethod
 
 class APIConnectionError(Exception):
-    """Виняток, що виникає при помилці підключення до зовнішнього API."""
+    """Exception raised for errors in connecting to an external API."""
     pass
 class LLMClient(ABC):
-    """Абстрактний базовий клас для всіх LLM клієнтів."""
+    """Abstract base class for all LLM clients."""
 
     @abstractmethod
     async def generate(self, prompt: str) -> dict:
         """
-        Генерує відповідь від LLM на основі заданого промпту.
+        Generates a response from the LLM based on the given prompt.
 
         Args:
-            prompt: Текстовий промпт для моделі.
+            prompt: The text prompt for the model.
 
         Returns:
-            Словник з відповіддю від LLM.
+            A dictionary with the response from the LLM.
         """
         pass

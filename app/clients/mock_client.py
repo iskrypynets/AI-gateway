@@ -1,15 +1,15 @@
 from app.services.client_manager import client_manager
 from .base import LLMClient
 
-@client_manager.register_client("mock")
+@client_manager.register_client("mock_client")
 class MockClient(LLMClient):
     """
-    Моковий клієнт, що повертає статичну відповідь.
-    Ідеально для тестування без реальних API-дзвінків.
+    A mock client that returns a static response.
+    Ideal for testing without making real API calls.
     """
     async def generate(self, prompt: str) -> dict:
-        """Імітує генерацію відповіді."""
+        """Simulates response generation."""
         return {
             "model": "mock-model-v1",
-            "response": f"Це мокова відповідь на ваш запит: '{prompt}'"
+            "response": f"This is a mock response to your request: '{prompt}'"
         }

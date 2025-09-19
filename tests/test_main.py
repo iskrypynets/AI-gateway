@@ -4,62 +4,62 @@ from fastapi import status
 
 from app.main import app
 from app.services.client_manager import client_manager, ClientNotFoundError
-# Імпортуємо клієнт, щоб він зареєструвався в менеджері для тестування
+# Import the client to register it with the manager for testing
 from app.clients import failing_client
 
 
 client = TestClient(app)
 
 def test_health_check():
-    """Тестує ендпоінт /health."""
+    """Tests the /health endpoint."""
     response = client.get("/health")
     assert response.status_code == status.HTTP_200_OK
     assert response.json() == {"status": "ok"}
 
 
 def test_generate_success_mock_client():
-    """Тестує успішний запит до /generate з mock клієнтом."""
-    request_data = {"client_name": "mock", "prompt": "Hello, world!"}
+    """Tests a successful request to /generate with the mock client."""
+    request_data = {"client_name": "mock_client", "prompt": "Hello, world!"}
     response = client.post("/generate", json=request_data)
 
     assert response.status_code == status.HTTP_200_OK
     response_json = response.json()
     assert "result" in response_json
     assert response_json["result"]["model"] == "mock-model-v1"
-    assert "Hello, world!" in response_json["result"]["response"]
+    assert response_json["result"]["response"] == "This is a mock response to your request: 'Hello, world!'"
 
 
 def test_generate_client_not_found():
-    """Тестує випадок, коли клієнт не знайдений."""
+    """Tests the case where the client is not found."""
     request_data = {"client_name": "non_existent_client", "prompt": "test"}
     response = client.post("/generate", json=request_data)
 
     assert response.status_code == status.HTTP_404_NOT_FOUND
     response_json = response.json()
     assert "detail" in response_json
-    assert "Клієнт 'non_existent_client' не знайдений" in response_json["detail"]
+    assert "Client 'non_existent_client' not found" in response_json["detail"]
 
 
 def test_generate_validation_error():
-    """Тестує помилку валідації (відсутній prompt)."""
-    request_data = {"client_name": "mock"}  # 'prompt' is missing
+    """Tests a validation error (missing prompt)."""
+    request_data = {"client_name": "mock_client"}  # 'prompt' is missing
     response = client.post("/generate", json=request_data)
 
-    assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
+    assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
 
 
 def test_generate_api_connection_error():
-    """Тестує випадок, коли зовнішнє API недоступне (503)."""
+    """Tests the case where the external API is unavailable (503)."""
     request_data = {"client_name": "failing", "prompt": "test"}
     response = client.post("/generate", json=request_data)
 
     assert response.status_code == status.HTTP_503_SERVICE_UNAVAILABLE
     response_json = response.json()
     assert "detail" in response_json
-    assert "Зовнішній сервіс тимчасово недоступний" in response_json["detail"]
+    assert "External service is temporarily unavailable" in response_json["detail"]
 
 def test_client_manager_get_client_raises_error():
-    """Тестує, що ClientManager викликає виняток для неіснуючого клієнта."""
+    """Tests that ClientManager raises an exception for a non-existent client."""
     with pytest.raises(ClientNotFoundError) as excinfo:
         client_manager.get_client("non_existent_client")
-    assert "Клієнт 'non_existent_client' не знайдений" in str(excinfo.value)
+    assert "Client 'non_existent_client' not found" in str(excinfo.value)

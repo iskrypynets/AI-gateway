@@ -9,13 +9,13 @@ install_requires = [
 
 test_requires = [
     "pytest",
-    "httpx", # Потрібен для TestClient
+    "httpx", # Required for TestClient
 ]
 
 setup(
     name="ai_gateway",
     version="1.0.0",
-    description="Сервіс-шлюз для роботи з різними LLM API.",
+    description="A gateway service for working with various LLM APIs.",
     packages=find_packages(),
     python_requires=">=3.9",
     install_requires=install_requires,

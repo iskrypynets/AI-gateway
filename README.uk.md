@@ -72,6 +72,20 @@
     ```
     Після цього виконайте команду `docker run` знову.
 
+3.  **Перевірте роботу сервісу тестовим запитом:**
+    Ви можете надіслати запит до `mock_client` за допомогою `curl`:
+    ```bash
+    curl -X 'POST' \
+      'http://localhost:8000/generate' \
+      -H 'accept: application/json' \
+      -H 'Content-Type: application/json' \
+      -d '{
+      "client_name": "mock_client",
+      "prompt": "Привіт з Docker!"
+    }'
+    ```
+    Ви повинні отримати мокову відповідь від сервісу.
+
 
 ## Розробка та тестування
 
@@ -100,8 +114,8 @@
 3.  Зареєструйте ваш клієнт за допомогою декоратора `@client_manager.register_client("my_new_name")`.
 4.  Додайте назву файлу (`my_new_client`) та, за потреби, API-ключі до вашого `.env` файлу.
     ```diff
-    - ENABLED_CLIENTS='["mock_client"]'
-    + ENABLED_CLIENTS=["mock_client", "my_new_client"]
+    - ENABLED_CLIENTS=["mock_client", "failing_client"]
+    + ENABLED_CLIENTS=["mock_client", "failing_client", "my_new_client"]
     + MY_NEW_API_KEY="secret-key"
     ```
 5.  Перезапустіть сервіс. Новий клієнт буде доступний для використання.

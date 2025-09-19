@@ -4,9 +4,9 @@ from .base import LLMClient, APIConnectionError
 @client_manager.register_client("failing")
 class FailingClient(LLMClient):
     """
-    Клієнт, що імітує помилку підключення до API.
-    Створений для демонстрації обробки помилок.
+    A client that simulates an API connection error.
+    Created to demonstrate error handling.
     """
     async def generate(self, prompt: str) -> dict:
-        """Завжди викликає помилку підключення."""
-        raise APIConnectionError("Імітація помилки: API недоступне.")
+        """Always raises a connection error."""
+        raise APIConnectionError("Simulating an error: API is unavailable.")

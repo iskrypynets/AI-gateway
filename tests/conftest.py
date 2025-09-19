@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 
-# Add the project root directory to the Python path.
-# This allows tests to import modules from the 'app' package (e.g., `from app.main import app`).
+# Add the project root directory to the Python path to allow tests to import
+# modules from the 'app' package (e.g., `from app.main import app`).
 project_root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(project_root))

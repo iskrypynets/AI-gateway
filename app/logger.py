@@ -3,11 +3,11 @@ import sys
 
 
 def setup_logger():
-    """Налаштовує та повертає екземпляр логера."""
+    """Configures and returns a logger instance."""
     logger = logging.getLogger("ai_gateway")
     logger.setLevel(logging.INFO)
 
-    # Запобігаємо дублюванню хендлерів, якщо функція викликається повторно
+    # Prevent adding duplicate handlers if the function is called again
     if not logger.handlers:
         handler = logging.StreamHandler(sys.stdout)
         formatter = logging.Formatter(
